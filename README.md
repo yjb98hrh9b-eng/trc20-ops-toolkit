@@ -43,3 +43,7 @@ All prices settled strictly in **official USDT (`TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjL
 - **Official Contract:** `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`
 - **Official Checkout Address:** `TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4`
 - Screenshots are never accepted as proof. All payments are verified strictly read-only via TronGrid on-chain confirmation.
+
+## Sister Open-Core Tools
+- [tron-usdt-mcp](https://github.com/yjb98hrh9b-eng/tron-usdt-mcp) — Zero-dependency MCP server for watch-only TRON & USDT (TRC20) verification
+- [cleanroom-guard-mcp](https://github.com/yjb98hrh9b-eng/cleanroom-guard-mcp) — Offline MCP DLP, prompt-injection, Git index & Office XML scanner
