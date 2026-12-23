@@ -1,5 +1,5 @@
 name: "Express Micro-Task ($3–$25 USDT TRC20)"
-description: "Fast Python bug fix, CSV/JSON/Excel cleanup, regex parser, or HTML report task. Preview delivered BEFORE payment."
+description: "Fast Python bug fix, CSV/JSON/Excel cleanup, regex parser, HTML/landing page, or creative micro-task. Verified advance USDT (TRC20) required before custom work."
 title: "[ORDER][MICRO] "
 labels: ["order", "micro-task"]
 body:
@@ -39,5 +39,5 @@ body:
       options:
         - label: I confirm this request contains zero secrets, passwords, private keys, or illegal content.
           required: true
-        - label: Payment is strictly USDT on TRON (TRC20) upon reviewing the working preview/proof.
+        - label: Payment is strictly advance USDT on TRON (TRC20) after scope agreement and before custom production begins.
           required: true
