@@ -2,61 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TronOps Toolkit — Watch-Only USDT (TRC20) Tools, Excel Ops & Micro-Tasks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRON Base58Check validator · MIT documentation</title>
 <style>
-:root {
-  --bg: #0b1120; --surface: #111827; --card: #162033; --border: #25344f;
-  --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b;
-}
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 28px 18px 60px; }
-.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #0c4a6e; color: #7dd3fc; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
-h1 { font-size: clamp(26px, 4vw, 40px); margin: 14px 0 8px; line-height: 1.15; }
-.lead { color: var(--muted); max-width: 720px; margin: 0 0 20px; font-size: 16px; }
-.notice { background: #172033; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #cbd5e1; margin-bottom: 24px; }
-.tool { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 28px; }
-.tool h2 { margin: 0 0 6px; font-size: 18px; }
-.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-input[type="text"], textarea { flex: 1; min-width: 240px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #0b1120; color: var(--text); font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; }
-button, .btn { cursor: pointer; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.btn-primary { background: var(--accent); color: #082f49; }
-.btn-ghost { background: #1e293b; color: var(--text); border: 1px solid var(--border); }
-.btn-ok { background: var(--ok); color: #052e16; }
-.out { margin-top: 10px; font-size: 13px; font-family: ui-monospace, monospace; padding: 10px; border-radius: 8px; background: #0b1120; border: 1px solid var(--border); color: var(--muted); white-space: pre-wrap; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 14px; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-.sku { font-size: 11px; color: var(--accent); font-weight: 700; letter-spacing: .05em; }
-.price { font-size: 28px; font-weight: 800; margin: 6px 0; }
-.price span { font-size: 13px; color: var(--muted); font-weight: 500; }
-.card ul { padding-left: 18px; margin: 8px 0 16px; color: #cbd5e1; font-size: 14px; }
-.section-h { margin: 28px 0 4px; font-size: 21px; }
-.sub { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
-.modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-.modal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; max-width: 560px; width: 100%; padding: 22px; }
-.mono { font-family: ui-monospace, SFMono-Regular, monospace; word-break: break-all; background: #0b1120; border: 1px solid var(--border); padding: 10px; border-radius: 8px; font-size: 13px; }
-footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+* { box-sizing: border-box }
+body { margin: auto; max-width: 960px; padding: 4vw; background: #101923; color: #e5eef7; font: 16px/1.6 system-ui,sans-serif }
+a, summary { color: #7ce4d2 }
+h1,h2 { line-height: 1.2; margin: 1em 0 .5em }
+nav,footer,small,.notice { color: #b9cad9; font-size: .92rem }
+footer { margin-top: 2rem; border-top: 1px solid #406074; padding-top: 1rem }
+section,.tool,pre,output,.out { display:block; padding: 1rem; margin: 1rem 0; border-radius: .6rem; background: #1b2b3c }
+pre,output,.out { white-space: pre-wrap; overflow-wrap: anywhere; background: #09121c; font-family: monospace }
+label,summary { display:block; margin-top: .8rem }
+[hidden] { display:none }
+.row,.bar { display:flex; flex-wrap:wrap; align-items:center; gap: .75rem; margin: 1rem 0 }
+input,select,textarea,button { max-width:100%; padding: .65rem; border: 1px solid #516f85; border-radius: .35rem; background: #101923; color: inherit; font: inherit; color-scheme: dark }
+textarea { width:100%; min-height: 12rem; font: .95rem/1.5 monospace }
+#addrInput { flex: 1 1 23rem }
+button { background: #7ce4d2; color: #092028; cursor:pointer; font-weight:600 }
+button:hover { background:#acf5e8 }
+button:disabled { opacity:.5; cursor:default }
+table { width:100%; text-align:left }
+td:last-child { text-align:right }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">
-    <strong>Studio Network:</strong>
-    <a style="color:var(--accent);text-decoration:none" href="https://yjb98hrh9b-eng.github.io/trc20-ops-toolkit/"><strong>TRC20 Ops Toolkit</strong></a>
-    <a style="color:var(--accent);text-decoration:none" href="https://yjb98hrh9b-eng.github.io/tron-usdt-mcp/">Tron USDT MCP</a>
-    <a style="color:var(--accent);text-decoration:none" href="https://yjb98hrh9b-eng.github.io/cleanroom-guard-mcp/">Cleanroom Guard MCP</a>
-  </nav>
-  <span class="pill">WATCH-ONLY • ZERO PRIVATE KEYS • OFFICIAL USDT TRC20</span>
-  <h1>TronOps Toolkit &amp; Automated Engineering Studio</h1>
-  <p class="lead">Open-core TRON USDT (TRC20) verification CLI, zero-macro formula Excel suites, Python automation/bots, media/creative packs, research reports, and web landing pages. <strong>Payment-first policy:</strong> inspect our live open-core demos below as capability proof; custom production starts only after agreed scope and verified advance <strong>USDT (TRC20)</strong> payment.</p>
-
-  <div class="notice">
-    <strong>Transparent Disclosure:</strong> Operated by <strong>TronOps Automated Studio</strong> (AI-assisted deterministic engineering workflow). We never request private keys, seed phrases, passwords, or WalletConnect signing. We do not impersonate human professionals or publish fabricated testimonials. Payments strictly use official USDT (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>) on <strong>TRON (TRC20)</strong>.
-  </div>
-
-  <div class="tool">
-    <h2>Free Live Browser Tool — Offline TRON Base58Check Validator</h2>
+<nav><a href="https://github.com/yjb98hrh9b-eng/trc20-ops-toolkit#readme">trc20-ops-toolkit · README</a> · <a href="https://github.com/yjb98hrh9b-eng/trc20-ops-toolkit/blob/main/LICENSE">MIT license</a></nav>
+<h1>TRON Base58Check validator</h1>
+<p>Validate a public TRON address offline. The separate Python CLI can also query TronGrid in read-only mode.</p>
+<div class="tool">
+    <h2>Check an address</h2>
     <p class="sub">Runs 100% locally in your browser (zero network calls). Validates <code>0x41</code> version prefix + double SHA-256 checksum.</p>
     <div class="row">
       <input id="addrInput" type="text" value="T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb" placeholder="Enter TRON address (starts with T)...">
@@ -65,130 +40,7 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border
     </div>
     <div id="addrOut" class="out">Click "Validate Address" to verify Base58Check integrity offline.</div>
   </div>
-
-  <h2 class="section-h">Fast Entry &amp; Instant Digital Toolkits</h2>
-  <p class="sub">Low-friction orders designed for rapid verification and delivery.</p>
-  <div class="grid">
-    <div class="card">
-      <div>
-        <div class="sku">SKU-MICRO-03 • PAYMENT FIRST</div>
-        <h3>Express Micro-Task</h3>
-        <div class="price">$3+ <span>USDT (TRC20)</span></div>
-        <ul>
-          <li>Tiny single-file Python fix, regex parser, CSV/JSON/Excel cleanup, PDF table conversion, or HTML page</li>
-          <li>Agreed scope + verified advance USDT (TRC20) payment before custom production (live tools above serve as capability proof)</li>
-          <li>$3–$25 flexible scope (choose tier in order form)</li>
-        </ul>
-      </div>
-      <div class="row">
-        <a class="btn btn-primary" href="https://github.com/yjb98hrh9b-eng/trc20-ops-toolkit/issues/new?template=01_express_micro_task_3usdt.yml" target="_blank" rel="noopener">Request Micro-Task</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div>
-        <div class="sku">SKU-BMS-15 • INSTANT DIGITAL PACK</div>
-        <h3>BMS &amp; Facility PM Excel Suite</h3>
-        <div class="price">$15 <span>USDT (TRC20)</span></div>
-        <ul>
-          <li>4-sheet zero-macro <code>.xlsx</code> (KPI, 12M PM, Risk Matrix, Spare Parts Reorder)</li>
-          <li>Automated HTML executive summary generator script</li>
-          <li>100% synthetic facility schema included</li>
-        </ul>
-      </div>
-      <div class="row">
-        <button class="btn-ok" onclick="openCheckout('SKU-BMS-15', 'BMS & Facility PM Excel Suite', 15)">Pay &amp; Claim ($15)</button>
-        <a class="btn btn-ghost" href="https://github.com/yjb98hrh9b-eng/trc20-ops-toolkit/blob/main/samples/BMS_Executive_Summary_DEMO.html" target="_blank" rel="noopener">Sample</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div>
-        <div class="sku">SKU-TRC20-19 • INSTANT DIGITAL PACK</div>
-        <h3>USDT (TRC20) Invoice Reconciler Pro</h3>
-        <div class="price">$19 <span>USDT (TRC20)</span></div>
-        <ul>
-          <li>Batch invoice reconciliation vs official USDT TRC20 contract</li>
-          <li>Blocks spoofed tokens, wrong destinations &amp; duplicate TxIDs</li>
-          <li>Formula-driven <code>.xlsx</code> workbook + HTML receipt + unit tests</li>
-        </ul>
-      </div>
-      <div class="row">
-        <button class="btn-ok" onclick="openCheckout('SKU-TRC20-19', 'USDT (TRC20) Invoice Reconciler Pro', 19)">Pay &amp; Claim ($19)</button>
-        <a class="btn btn-ghost" href="https://github.com/yjb98hrh9b-eng/trc20-ops-toolkit/blob/main/samples/demo_reconciliation_receipt.html" target="_blank" rel="noopener">Sample</a>
-      </div>
-    </div>
-  </div>
-
-  <h2 class="section-h">Custom Automation &amp; B2B Sprints</h2>
-  <p class="sub">Fixed-scope, unit-tested deliverables settled strictly in USDT (TRC20).</p>
-  <div class="grid">
-    <div class="card">
-      <div>
-        <div class="sku">SKU-SPRINT-49 • 24H DELIVERY</div>
-        <h3>Python Automation / ETL Sprint</h3>
-        <div class="price">$49 <span>USDT (TRC20)</span></div>
-        <ul>
-          <li>Custom Python CLI, CSV/API ETL pipeline, or public-data scraper</li>
-          <li>Clean documentation + automated test verification</li>
-          <li>No passwords or paid APIs required</li>
-        </ul>
-      </div>
-      <button class="btn-primary" onclick="openCheckout('SKU-SPRINT-49', 'Python Automation / ETL Sprint', 49)">Order ($49)</button>
-    </div>
-
-    <div class="card">
-      <div>
-        <div class="sku">SKU-B2B-149 • 48H DELIVERY</div>
-        <h3>Custom B2B Excel + HTML System</h3>
-        <div class="price">$149 <span>USDT (TRC20)</span></div>
-        <ul>
-          <li>Tailored multi-sheet zero-macro <code>.xlsx</code> workbook (up to 150 rows/assets)</li>
-          <li>Automated weekly executive HTML report script</li>
-          <li>Risk, budget variance &amp; reorder KPI formulas</li>
-        </ul>
-      </div>
-      <button class="btn-primary" onclick="openCheckout('SKU-B2B-149', 'Custom B2B Excel + HTML System', 149)">Order ($149)</button>
-    </div>
-
-    <div class="card">
-      <div>
-        <div class="sku">SKU-TREASURY-299 • 48–72H DELIVERY</div>
-        <h3>Multi-Wallet Watch-Only Pipeline</h3>
-        <div class="price">$299 <span>USDT (TRC20)</span></div>
-        <ul>
-          <li>Multi-address read-only TronGrid reconciliation daemon</li>
-          <li>Webhook alert integration + accountant <code>.xlsx</code> audit export</li>
-          <li>Strict Base58Check &amp; official USDT contract enforcement</li>
-        </ul>
-      </div>
-      <button class="btn-primary" onclick="openCheckout('SKU-TREASURY-299', 'Multi-Wallet Watch-Only Pipeline', 299)">Order ($299)</button>
-    </div>
-  </div>
-
-  <footer>
-    <strong>TronOps Automated Studio</strong> • Official Checkout Network: <code>TRON (TRC20)</code> • Contract: <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code> • <a style="color:#7dd3fc" href="https://github.com/yjb98hrh9b-eng/trc20-ops-toolkit" target="_blank" rel="noopener">GitHub Repository</a> • All samples use 100% synthetic demo data. No cookies or tracking.
-  </footer>
-</div>
-
-<div id="modalBg" class="modal-bg" onclick="if(event.target===this)closeModal()">
-  <div class="modal">
-    <h2 id="mTitle" style="margin:0 0 6px">USDT (TRC20) Checkout</h2>
-    <p class="sub" id="mRef"></p>
-    <p style="font-size:13px;margin:10px 0 4px"><strong>Network:</strong> TRON (TRC20) ONLY — sending other networks loses funds</p>
-    <p style="font-size:13px;margin:4px 0"><strong>Official USDT Contract:</strong> <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code></p>
-    <p style="font-size:13px;margin:10px 0 4px"><strong>Receiving Address (copy exact):</strong></p>
-    <div id="mAddr" class="mono">TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4</div>
-    <p style="font-size:13px;margin:10px 0 4px"><strong>Exact Amount:</strong> <span id="mAmt" style="color:var(--ok);font-weight:700"></span></p>
-    <div class="row" style="margin-top:16px">
-      <button class="btn-ghost" onclick="copyText('TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4', this)">Copy Address</button>
-      <a id="mClaimBtn" class="btn btn-ok" href="https://github.com/yjb98hrh9b-eng/trc20-ops-toolkit/issues/new?template=02_instant_product_claim.yml" target="_blank" rel="noopener">Submit TxID / Order</a>
-      <button class="btn-ghost" onclick="closeModal()">Close</button>
-    </div>
-    <p style="font-size:12px;color:var(--muted);margin-top:12px">Read-only TronGrid verification only. Screenshots are not accepted as payment proof.</p>
-  </div>
-</div>
-
+<footer>MIT open-source technical documentation and offline demo only. This GitHub Pages site does not host a storefront, process orders, or facilitate payments. AI-assisted automated engineering workflow.</footer>
 <script>
 const ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 async function sha256(bytes) {
@@ -227,19 +79,6 @@ async function checkAddr() {
     ? "VALID TRON Base58Check address (prefix 0x41, double SHA-256 verified offline)."
     : "INVALID — Checksum mismatch! Do not send funds.";
   out.style.color = ok ? "#4ade80" : "#f87171";
-}
-function openCheckout(sku, title, usd) {
-  const ref = "INV-" + sku.replace("SKU-","") + "-" + Date.now().toString(36).toUpperCase();
-  document.getElementById("mTitle").textContent = title + " (" + sku + ")";
-  document.getElementById("mRef").textContent = "Invoice Reference: " + ref;
-  document.getElementById("mAmt").textContent = usd.toFixed(2) + " USDT (TRC20)";
-  const tmpl = usd <= 25 ? "02_instant_product_claim.yml" : "03_custom_sprint_order.yml";
-  document.getElementById("mClaimBtn").href = "https://github.com/yjb98hrh9b-eng/trc20-ops-toolkit/issues/new?template=" + tmpl + "&title=" + encodeURIComponent("[CLAIM][" + sku + "] " + ref);
-  document.getElementById("modalBg").style.display = "flex";
-}
-function closeModal() { document.getElementById("modalBg").style.display = "none"; }
-function copyText(txt, btn) {
-  navigator.clipboard.writeText(txt).then(() => { const old = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => btn.textContent = old, 1400); });
 }
 </script>
 </body>
