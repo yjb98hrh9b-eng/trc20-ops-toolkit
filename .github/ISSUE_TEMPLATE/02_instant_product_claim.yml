@@ -1,0 +1,39 @@
+name: "Instant Digital Product / TxID Claim ($15 / $19 USDT)"
+description: "Claim delivery of SKU-BMS-15 ($15) or SKU-TRC20-19 ($19) after verifying USDT (TRC20) transfer."
+title: "[CLAIM][PRODUCT] "
+labels: ["order", "product-claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Official payment asset: **USDT on TRON (TRC20)** — Contract `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`.
+        Do **NOT** send ERC20/Polygon/TON/BSC tokens. Read-only TronGrid verification only — no screenshots accepted as proof.
+        **Never paste private keys, seed phrases, or passwords.**
+  - type: dropdown
+    id: sku
+    attributes:
+      label: Product SKU
+      options:
+        - "SKU-BMS-15 — Zero-Macro BMS & Facility PM 4-Sheet Excel Pack ($15 USDT TRC20)"
+        - "SKU-TRC20-19 — Watch-Only USDT (TRC20) Multi-Invoice Reconciler Pro ($19 USDT TRC20)"
+    validations:
+      required: true
+  - type: input
+    id: invoice_ref
+    attributes:
+      label: Invoice Reference
+      placeholder: "INV-..."
+    validations:
+      required: true
+  - type: input
+    id: txid
+    attributes:
+      label: TRON Transaction ID (TxID)
+      description: 64-character hex TxID on TRON mainnet (official USDT TRC20 contract only).
+    validations:
+      required: true
+  - type: input
+    id: delivery_note
+    attributes:
+      label: Preferred Public Delivery Channel (optional)
+      description: By default, download link / release attachment info is posted as a reply on this issue. Do not post private email if you want it kept off GitHub.
