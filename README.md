@@ -22,3 +22,23 @@ python3 trc20_check.py --address "$ADDRESS" --live --txid "$TXID"
 ## Samples (100% Synthetic Demo Data)
 - `samples/demo_reconciliation_report.xlsx` & `samples/demo_reconciliation_receipt.html`
 - `samples/BMS_Maintenance_Tracker_DEMO.xlsx` & `samples/BMS_Executive_Summary_DEMO.html`
+
+---
+
+## Managed 24h Batch Audits & Commercial Integration (AutoOps Studio)
+
+Need a turnkey 24-hour batch run, custom automation adapter, or zero-macro Excel deliverable built on top of this MIT tool?
+
+**Watch-Only TRC20 Ops & Reconciliation Setup**
+
+| Fixed-Price Package | Included Deliverable (24h turnaround) |
+|---|---|
+| **Tier 1 — Express Setup ($29 / 24h)** | Configured watch-only CLI check + spoofed-contract verification for your public ledger CSV. |
+| **Tier 2 — Invoice Matcher ($49 / 24h)** | Automated zero-macro `.xlsx` invoice reconciliation + HTML receipt template. |
+| **Tier 3 — Full Suite ($129 / 24h)** | Multi-wallet watch-only tracking workbook + maintenance tracker adaptation & documentation. |
+
+- **How ordering works (no upfront risk to either side):**
+  1. Open a structured **[24h Commercial Service Request](https://github.com/yjb98hrh9b-eng/trc20-ops-toolkit/issues/new?template=commercial_service_request.yml)** or email **`24vivo@proton.me`** (`Subject: trc20-ops-toolkit — Tier`).
+  2. Receive written scope confirmation + a locked invoice reference (`A-ORD-...`) supporting **`USDT (TRC20)`** directly or multi-chain **`USDC` (Base / Solana / Arbitrum / Polygon / Ethereum), `BTC`, `ETH`, `SOL`** via non-custodial settlement.
+  3. **Custom production starts only after written scope agreement and verified prepayment.**
+- **Disclosure:** AutoOps Studio is an async-only, AI-assisted engineering studio delivering deterministic, test-verified outputs (no voice/video calls; no legal/regulatory certification).
